@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Royal Love</title>
+
+<style>
+body {
+margin:0;
+padding:0;
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(135deg,#2c003e,#000000);
+color:white;
+overflow:hidden;
+text-align:center;
+}
+
+/* PASSWORD SCREEN */
+#passwordScreen{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:10;
+}
+
+input{
+padding:10px;
+font-size:18px;
+border-radius:5px;
+border:none;
+margin-top:10px;
+}
+
+button{
+padding:10px 20px;
+font-size:18px;
+border:none;
+border-radius:25px;
+margin:10px;
+cursor:pointer;
+background:gold;
+color:black;
+font-weight:bold;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* MAIN CONTENT */
+#main{
+display:none;
+padding-top:50px;
+}
+
+/* PHOTO SLIDESHOW */
+img{
+width:300px;
+height:350px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 0 30px gold;
+margin-top:20px;
+}
+
+/* HEART RAIN */
+.heart{
+position:fixed;
+top:-10px;
+color:red;
+font-size:20px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(0);}
+100%{transform:translateY(100vh);}
+}
+
+/* FIREWORK */
+.firework{
+position:fixed;
+width:5px;
+height:5px;
+background:gold;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1);}
+100%{transform:scale(20); opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+    <audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+
+<!-- PASSWORD -->
+<div id="passwordScreen">
+<h2>Enter Our Love Password 💖</h2>
+<input type="password" id="pass">
+<button onclick="checkPass()">Enter</button>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="main">
+<h1 style="color:gold;">DHARSHINI ❤️</h1>
+<h2>Will you be my Valentine? 💖</h2>
+
+<img id="slide" src="photo1.jpg">
+
+<br>
+<button onclick="sayYes()">YES 💍</button>
+<button onclick="alert('Go and say yes 😜')">NO</button>
+</div>
+
+<script>
+
+/* PASSWORD */
+function checkPass(){
+if(document.getElementById("pass").value==="2417"){
+document.getElementById("passwordScreen").style.display="none";
+document.getElementById("main").style.display="block";
+}
+else{
+alert("Wrong Password!");
+}
+}
+
+/* SLIDESHOW */
+let photos=["photo1.jpg","photo2.jpg","photo3.jpg"];
+let i=0;
+setInterval(()=>{
+i=(i+1)%photos.length;
+document.getElementById("slide").src=photos[i];
+},3000);
+
+/* HEART RAIN */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+},300);
+
+/* YES CLICK */
+function sayYes(){
+
+// heart pop effect
+for(let i=0;i<30;i++){
+let fw=document.createElement("div");
+fw.className="firework";
+fw.style.left=Math.random()*100+"vw";
+fw.style.top=Math.random()*100+"vh";
+document.body.appendChild(fw);
+setTimeout(()=>fw.remove(),1000);
+}
+
+setTimeout(()=>{
+window.location.href="love.html";
+},1500);
+}
+
+function checkPass(){
+if(document.getElementById("pass").value==="2417"){
+document.getElementById("passwordScreen").style.display="none";
+document.getElementById("main").style.display="block";
+
+let music = document.getElementById("bgMusic");
+music.volume = 0.6;
+music.play();
+}
+else{
+alert("Wrong Password!");
+}
+}
+
+
+
+</script>
+
+</body>
+</html>
